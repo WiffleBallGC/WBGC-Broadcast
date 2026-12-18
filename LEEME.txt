@@ -1,0 +1,41 @@
+WBGC BROADCAST PREMIUM CANDIDATE v0.9
+==================================
+Proyecto para generar instalador Windows en GitHub Actions. NO ES UN .EXE YA COMPILADO.
+
+CONTENIDO
+- Escudo original WBGC, colores azul marino, amarillo y blanco.
+- Escenas de prepartido, partido, patrocinador, resultado y despedida.
+- Marcador y animaciones HTML/CSS para OBS, logo intro, transición y celebración.
+- Automatizaciones de ponches, cambios de entrada, bateadores y home runs.
+- 4 innings o 35 minutos con cierre de entrada, extras en empate y finalización manual.
+- Panel local y acceso desde móvil en la misma red, sin Internet.
+- Botón para conectar con OBS WebSocket v5 y crear las escenas.
+
+PROBAR ANTES DE COMPILAR
+1. Instala Node.js 20+ si aún no lo tienes.
+2. Descomprime este ZIP, abre una terminal dentro de wbgc_build.
+3. Ejecuta: node server.js
+4. Abre http://localhost:3939 y configura equipos antes de pulsar INICIAR.
+5. OBS: Herramientas > Ajustes del servidor WebSocket, habilitar puerto 4455.
+6. En el panel, escribe la contraseña, pulsa CONECTAR OBS y CREAR ESCENAS EN OBS.
+7. Añade tu cámara a WBGC | Partido debajo de las fuentes gráficas WBGC.
+8. Para usar solo el marcador: fuente de navegador URL http://localhost:3939/overlay.html?mode=score (1920 x 1080).
+9. Para animaciones: fuente de navegador URL http://localhost:3939/overlay.html?mode=animation (1920 x 1080).
+
+CREAR INSTALADOR GRATIS EN GITHUB
+1. Crea una cuenta gratuita en https://github.com/signup
+2. Crea un repositorio público, por ejemplo wbgc-broadcast.
+3. Sube TODOS los archivos y carpetas DENTRO de wbgc_build a la RAIZ del repositorio, incluida la carpeta oculta .github.
+4. Abre Actions > Build Windows Installer > Run workflow.
+5. Si el workflow finaliza correctamente, abre el trabajo y descarga el artifact WBGC-Broadcast-Windows-Installer.
+6. Descomprime el artifact y ejecuta Setup.exe en Windows.
+7. Puede aparecer SmartScreen porque el instalador no está firmado digitalmente.
+
+PRUEBAS
+npm test (o node --test tests/*.test.js)
+
+LIMITACIONES IMPORTANTES
+Esta versión es candidata para PRUEBAS, no se ha validado en OBS real ni compilado en Windows.
+Aún faltan: autenticación del control móvil, 6 jugadores inscritos (hay 4 activos por equipo), logos de equipos/fotos de jugadores, configuración completa de reglas, persistencia del historial de deshacer tras reinicio, estadísticas avanzadas y pruebas de transmisión completas.
+No abras el puerto 3939 a Internet ni uses Wi-Fi público sin aislamiento: el panel remoto no tiene PIN todavía.
+OBS debe ejecutarse en el mismo ordenador que WBGC Broadcast para la conexión WebSocket local.
