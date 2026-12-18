@@ -1,0 +1,32 @@
+name: WBGC Broadcast Premium - Windows
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+
+jobs:
+  build:
+    runs-on: windows-latest
+
+    steps:
+      - name: Descargar proyecto
+        uses: actions/checkout@v4
+
+      - name: Instalar Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Instalar dependencias
+        run: npm install
+
+      - name: Generar ejecutable Windows
+        run: npx electron-builder --win portable --x64 --publish never
+
+      - name: Guardar ejecutable
+        uses: actions/upload-artifact@v4
+        with:
+          name: WBGC-Broadcast-Premium-Windows
+          path: dist/*.exe
+          if-no-files-found: error
