@@ -1,41 +1,22 @@
-WBGC BROADCAST PREMIUM CANDIDATE v0.9
-==================================
-Proyecto para generar instalador Windows en GitHub Actions. NO ES UN .EXE YA COMPILADO.
+WBGC BROADCAST PREMIUM 1.0 - PROTOTIPO FUNCIONAL
 
-CONTENIDO
-- Escudo original WBGC, colores azul marino, amarillo y blanco.
-- Escenas de prepartido, partido, patrocinador, resultado y despedida.
-- Marcador y animaciones HTML/CSS para OBS, logo intro, transición y celebración.
-- Automatizaciones de ponches, cambios de entrada, bateadores y home runs.
-- 4 innings o 35 minutos con cierre de entrada, extras en empate y finalización manual.
-- Panel local y acceso desde móvil en la misma red, sin Internet.
-- Botón para conectar con OBS WebSocket v5 y crear las escenas.
+1. SUBIR A GITHUB: descomprime el ZIP y sube TODOS los archivos y la carpeta .github y public a la raiz del repositorio (sustituye los anteriores).
+2. ACTIONS: ejecuta 'WBGC Premium Windows' desde Actions > Run workflow.
+3. DESCARGAR: en la ejecucion verde, descarga el artifact y extrae el EXE.
+4. ABRIR: ejecuta el EXE. El panel se abre automaticamente.
+5. OBS: agrega una fuente Navegador con URL http://127.0.0.1:4177/overlay, ancho 1920, alto 1080. Transparencia automatica.
+6. CONTROL MOVIL: en el PC ejecuta ipconfig y encuentra IPv4 (ej. 192.168.1.10); en Android, conectado a la misma Wi-Fi, abre http://192.168.1.10:4177/ . Permite el acceso en el firewall privado de Windows si es necesario.
 
-PROBAR ANTES DE COMPILAR
-1. Instala Node.js 20+ si aún no lo tienes.
-2. Descomprime este ZIP, abre una terminal dentro de wbgc_build.
-3. Ejecuta: node server.js
-4. Abre http://localhost:3939 y configura equipos antes de pulsar INICIAR.
-5. OBS: Herramientas > Ajustes del servidor WebSocket, habilitar puerto 4455.
-6. En el panel, escribe la contraseña, pulsa CONECTAR OBS y CREAR ESCENAS EN OBS.
-7. Añade tu cámara a WBGC | Partido debajo de las fuentes gráficas WBGC.
-8. Para usar solo el marcador: fuente de navegador URL http://localhost:3939/overlay.html?mode=score (1920 x 1080).
-9. Para animaciones: fuente de navegador URL http://localhost:3939/overlay.html?mode=animation (1920 x 1080).
+Funciona localmente, sin internet para controlar. El PC si debe permanecer encendido. Los datos se guardan en APPDATA/WBGC-Broadcast-Premium/match.json. No hay autenticacion: usar solo en una red Wi-Fi de confianza.
 
-CREAR INSTALADOR GRATIS EN GITHUB
-1. Crea una cuenta gratuita en https://github.com/signup
-2. Crea un repositorio público, por ejemplo wbgc-broadcast.
-3. Sube TODOS los archivos y carpetas DENTRO de wbgc_build a la RAIZ del repositorio, incluida la carpeta oculta .github.
-4. Abre Actions > Build Windows Installer > Run workflow.
-5. Si el workflow finaliza correctamente, abre el trabajo y descarga el artifact WBGC-Broadcast-Windows-Installer.
-6. Descomprime el artifact y ejecuta Setup.exe en Windows.
-7. Puede aparecer SmartScreen porque el instalador no está firmado digitalmente.
+REGLAMENTO IMPLEMENTADO: 35 min, se termina la entrada en curso y, si persiste empate, entradas extras. Si el local va ganando al terminar la mitad alta tras tiempo cumplido, se cierra el partido. No se implementan reglas especiales de corredores automaticos o walk-off.
 
-PRUEBAS
-npm test (o node --test tests/*.test.js)
+LIMITACIONES: no incluye alineaciones, estadisticas individuales, ni editor de logos. La compilacion Windows requiere GitHub Actions y conexion a internet una vez. Esta entrega contiene codigo fuente, no EXE precompilado.
 
-LIMITACIONES IMPORTANTES
-Esta versión es candidata para PRUEBAS, no se ha validado en OBS real ni compilado en Windows.
-Aún faltan: autenticación del control móvil, 6 jugadores inscritos (hay 4 activos por equipo), logos de equipos/fotos de jugadores, configuración completa de reglas, persistencia del historial de deshacer tras reinicio, estadísticas avanzadas y pruebas de transmisión completas.
-No abras el puerto 3939 a Internet ni uses Wi-Fi público sin aislamiento: el panel remoto no tiene PIN todavía.
-OBS debe ejecutarse en el mismo ordenador que WBGC Broadcast para la conexión WebSocket local.
+NORMATIVA WBGC V1.3: Maximo 6 inscritos por equipo, exactamente 4 titulares, reservas no elegibles durante ese partido. Cambios de lanzador solo entre titulares activos. Expulsion = forfeit; lesion permite continuar con 3. Tres innings o 35 minutos, lo primero que ocurra; se cierra la entrada, y si hay empate se juegan extras. La interfaz requiere elegir titulares antes de anotar pitcheos.
+Nota: una lesion no sustituye al jugador lesionado con reservas. La gestion avanzada de jugadas, carreras de corredores y puntuacion oficial de forfeit aun necesita validacion.
+
+V1.4: Antes de cada partido, inscribe hasta 6 por equipo, elige 4 convocados/titulares y fija su orden de bateo. El sistema avanza al siguiente bateador al registrar un resultado de turno. El lanzador se selecciona entre los titulares activos y puede cambiarse internamente. Widgets OBS independientes: /overlay, /widgets/score, /widgets/batter, /widgets/pitcher, /widgets/count, /widgets/lineup. Anade fuentes Navegador con URL http://127.0.0.1:4177/widgets/...; cada widget tiene fondo transparente.
+
+V2.0 MEDIA STUDIO: se pueden cargar escudos de ambos equipos, fotografias de jugadores y logos de patrocinadores (PNG/JPG/WebP hasta 2 MB). Los recursos se guardan localmente en APPDATA/WBGC-Broadcast-Premium/media. Una sola fuente OBS: http://127.0.0.1:4177/widget/main (1920x1080). La escena de directo conserva el lower third del bateador y los efectos K, HR y cambio de entrada aparecen encima. Las estadisticas de torneo en lower third agregan partidos archivados por nombre y equipo; nombres duplicados pueden combinarse: requiere identificadores permanentes en una futura version.
+IMPORTANTE: prototipo avanzado sin certificacion para arbitraje ni pruebas end-to-end con OBS; faltan anotacion completa de corredores, reglas complejas de anotacion oficial y automatizacion de todos los eventos. El servidor local no usa autenticacion: usa una red privada de confianza.
